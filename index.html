@@ -1,0 +1,473 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gaurav Shinde — AI Engineer · RAG & LLM Systems</title>
+<meta name="description" content="AI engineer building production RAG systems — a live Cloud Run chatbot, a fine-tuned Llama 3.2 model, eval-driven agents. Portfolio with demos, evals and code.">
+<meta property="og:title" content="Gaurav Shinde — AI Engineer · RAG & LLM Systems">
+<meta property="og:description" content="Production RAG systems with public evals: live Cloud Run demo, fine-tuned Llama 3.2, a self-correcting SQL agent — negative result reported as-is.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gaurav Shinde — AI Engineer · RAG & LLM Systems">
+<meta name="twitter:description" content="Production RAG systems with public evals: live Cloud Run demo, fine-tuned Llama 3.2, a self-correcting SQL agent — negative result reported as-is.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a1f3d'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='24' font-weight='bold' fill='%23ea6a4a' text-anchor='middle'%3EGS%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a1f3d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+</head>
+<body>
+
+<div id="expose"></div>
+
+<video class="bg-video" autoplay muted loop playsinline preload="metadata"
+       src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260815_030633_1712fc71-4979-4e14-98f9-9f95702ab3da.mp4"></video>
+
+<header class="topbar">
+  <div class="topbar-inner wrap">
+    <div class="stamp">G.S.</div>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span class="menu-bars"></span></button>
+    <nav class="pills">
+      <a href="#about">about</a><a href="#experience">experience</a><a href="#skills">stack</a><a href="#how-i-think">how i think</a><a href="#projects">projects</a><a href="#certifications">certifications</a><a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="cad-line"><span class="br">[</span>gaurav-shinde.dwg<span class="br">]</span> <span id="typed"></span><span class="cursor">&nbsp;</span></div>
+    <h1 class="name">Gaurav Shinde</h1>
+    <div class="role">AI Engineer — production RAG & LLM systems</div>
+    <p class="proof-line">▸ I build production RAG systems — one is live on Google Cloud Run, another resolves 75% of bank-staff requests without escalation.</p>
+    <p class="pitch">
+      Mechanical engineer by training, AI engineer by trade. I design and ship the
+      same way I'd detail a drawing: specified, tolerance-checked, and signed off —
+      self-correcting agents, citation-grounded retrieval, fine-tuned models, and
+      APIs running on real infrastructure, not notebooks.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#projects">View projects</a>
+      <a class="btn btn-ghost" href="./resume.pdf" download>Résumé</a>
+      <a class="btn btn-ghost" href="#contact">Contact</a>
+    </div>
+
+    <div class="hero-media">
+      <div class="hero-media-frame">
+        <video autoplay muted loop playsinline preload="metadata"
+               src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260407_043131_ebe2f0b5-9acc-4a4f-b2c1-7297f1a3beb9.mp4"></video>
+      </div>
+      <div class="media-tag"><b>FIG. 00</b> — showreel · autoloops · muted</div>
+    </div>
+
+    <div class="schematic reveal" id="schematicWrap">
+      <svg viewBox="0 0 760 170" role="img" aria-label="Diagram of a retrieval-augmented pipeline: query, retrieve, validate and correct in a bounded loop, then answer">
+        <defs>
+          <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L8,4 L0,8 z" fill="var(--line-bright)"></path>
+          </marker>
+        </defs>
+        <!-- base path -->
+        <path id="mainPath" d="M60,85 H260 M300,85 H500 M540,85 H700"
+              stroke="var(--line-bright)" stroke-width="2" fill="none" marker-end="url(#arrow)"
+              pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" class="draw"></path>
+        <!-- retry loop -->
+        <path id="loopPath" d="M300,65 C 340,20 460,20 500,65" stroke="var(--accent)" stroke-width="2"
+              fill="none" stroke-dasharray="4 5" pathLength="100" class="draw" style="transition-delay:.4s"></path>
+        <text x="400" y="18" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--accent)" letter-spacing="1">BOUNDED RETRY ×3</text>
+
+        <g font-family="var(--font-mono)" font-size="11" fill="var(--fg-muted)" text-anchor="middle">
+          <circle cx="60" cy="85" r="16" fill="var(--bg-card)" stroke="var(--line-bright)" stroke-width="2"></circle>
+          <text x="60" y="89" fill="var(--fg)" font-weight="700">1</text>
+          <text x="60" y="118">QUERY</text>
+
+          <circle cx="280" cy="85" r="16" fill="var(--bg-card)" stroke="var(--line-bright)" stroke-width="2"></circle>
+          <text x="280" y="89" fill="var(--fg)" font-weight="700">2</text>
+          <text x="280" y="118">RETRIEVE</text>
+
+          <circle cx="520" cy="85" r="16" fill="var(--bg-card)" stroke="var(--line-bright)" stroke-width="2"></circle>
+          <text x="520" y="89" fill="var(--fg)" font-weight="700">3</text>
+          <text x="520" y="118">VALIDATE</text>
+
+          <circle cx="700" cy="85" r="16" fill="var(--bg-card)" stroke="var(--line-bright)" stroke-width="2"></circle>
+          <text x="700" y="89" fill="var(--fg)" font-weight="700">4</text>
+          <text x="700" y="118">ANSWER</text>
+        </g>
+
+        <circle id="pulse" r="4" fill="var(--accent)">
+          <animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#mainPath"></mpath>
+          </animateMotion>
+        </circle>
+      </svg>
+      <div class="schem-caption"><b>01</b> query → <b>02</b> retrieve → <b>03</b> validate (retries bounded at 3) → <b>04</b> answer, with provenance attached at every stage.</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stat-shipped">0</b><span>shipped projects</span></div>
+      <div class="stat"><b data-count="150">0</b><span>tests, one suite</span></div>
+      <div class="stat"><b data-count="75" data-suffix="%">0</b><span>resolved w/o escalation</span></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="sr-only">About</h2>
+    <div class="dim-rule reveal"><span class="seg l"></span><span class="label">Sheet 01 — About</span><span class="seg r"></span></div>
+    <div class="about-grid reveal">
+      <div class="about-body">
+        <p class="word-reveal">
+          I started in <strong>Mechanical Engineering</strong> (B.Tech), moved into data work,
+          and taught myself the AI engineering stack by shipping systems instead of
+          just finishing courses — a self-correcting SQL agent, a citation-grounded RAG
+          pipeline, a fine-tuned 3B model, and a production churn API all exist as
+          working repos, not slide decks.
+        </p>
+        <p>
+          At <strong>Tata Consultancy Services (TCS)</strong> I'm an AI Engineer on a 7-person team building
+          <strong>S-Core</strong>, a RAG chatbot that lets public sector bank client resolve
+          transaction issues themselves instead of escalating to analysts — live,
+          client-facing, currently handling <strong>75% of requests</strong> without
+          backend escalation.
+        </p>
+        <p>I'm looking for AI Engineer roles where I can keep shipping at this pace.</p>
+      </div>
+      <ul class="spec-table">
+        <li><span class="k">Role</span><span class="v">AI Engineer, TCS</span></li>
+        <li><span class="k">Location</span><span class="v">Navi Mumbai, IN</span></li>
+        <li><span class="k">Education</span><span class="v">B.Tech, Mech. Eng. '23</span></li>
+        <li><span class="k">Target</span><span class="v">AI Engineer roles</span></li>
+        <li><span class="k">GitHub</span><span class="v"><a href="https://github.com/Gaurav-shinde2207" target="_blank" rel="noopener">Gaurav-shinde2207</a></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 class="sr-only">Experience</h2>
+    <div class="dim-rule reveal"><span class="seg l"></span><span class="label">Sheet 02 — Experience</span><span class="seg r"></span></div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-when">2024 — Present</div>
+        <div class="tl-role">AI Engineer</div>
+        <div class="tl-org">Tata Consultancy Services, Navi Mumbai</div>
+        <div class="tl-desc">Built and deployed a client-facing RAG chatbot for a public-sector bank's branch staff. Architected the pipeline with LangChain, Llama 3.1 8B on Ollama, BAAI/bge-small-en-v1.5 embeddings, and Oracle Database as the vector store. Designed the AI-assisted resolution workflow that resolves 75% of identified requests without backend analyst escalation.</div>
+        <ul class="tl-points">
+          <li>Part of a 7-person team building S-Core, a RAG chatbot that lets public sector bank branch staff resolve transaction issues themselves instead of escalating to analysts.</li>
+          <li>Live in production, client-facing — currently handling 75% of identified requests without backend analyst escalation.</li>
+          <li>Pipeline: LangChain · Llama 3.1 8B (Ollama) · BAAI/bge-small-en-v1.5 embeddings · Oracle Database as vector store.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="sr-only">Stack</h2>
+    <div class="dim-rule reveal"><span class="seg l"></span><span class="label">Sheet 03 — Stack</span><span class="seg r"></span></div>
+    <p class="section-lead reveal">What's actually used in the projects below, not a generic list.</p>
+    <div class="skill-groups reveal">
+      <div class="skill-group"><h3>AI / LLM</h3><div class="tags">
+        <span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">Llama 3.1 8B</span>
+        <span class="tag">Llama 3.2 3B</span><span class="tag">Ollama</span><span class="tag">Gemini</span>
+        <span class="tag">RAGAS</span><span class="tag">Hugging Face</span></div></div>
+      <div class="skill-group"><h3>ML</h3><div class="tags">
+        <span class="tag">SMOTE</span><span class="tag">LogisticRegression</span><span class="tag">embeddings (BAAI/bge-small-en-v1.5)</span>
+        <span class="tag">Fine-tuning (QLoRA)</span></div></div>
+      <div class="skill-group"><h3>Engineering</h3><div class="tags">
+        <span class="tag">Google Cloud Run</span><span class="tag">Oracle Database (vector store)</span><span class="tag">FastAPI / API</span>
+        <span class="tag">Docker</span><span class="tag">GitHub</span><span class="tag">Hugging Face</span></div></div>
+    </div>
+  </section>
+
+  <section id="how-i-think">
+    <h2 class="sr-only">How I think</h2>
+    <div class="dim-rule reveal"><span class="seg l"></span><span class="label">Sheet 04 — How I think</span><span class="seg r"></span></div>
+    <div class="howthink-grid reveal">
+      <div class="howthink-item">
+        <h3>Eval before system</h3>
+        <p>SQLMind's leakage-controlled 28-question suite is why a negative result could be trusted — and reported as-is instead of buried.</p>
+      </div>
+      <div class="howthink-item">
+        <h3>Self-correction is bounded</h3>
+        <p>Retries capped at ×3, every loop traced. An agent that can retry forever isn't resilient — it's a bug with a long tail.</p>
+      </div>
+      <div class="howthink-item">
+        <h3>Retrieval over fine-tuning when facts move</h3>
+        <p>Bank documents and menus change weekly. Embeddings update overnight; weights don't. Fine-tune for style and format, retrieve for facts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="sr-only">Projects</h2>
+    <div class="dim-rule reveal"><span class="seg l"></span><span class="label">Sheet 05 — Projects</span><span class="seg r"></span></div>
+    <p class="section-lead reveal">Verified against each project's own README — stack and results as documented.</p>
+    <div class="proj-grid reveal">
+
+
+      <article class="card">
+        <div class="card-top"><h3>CafeMind</h3><span class="dwg-no">DWG-01</span></div>
+        <span class="badge">Hack2Skill · Google</span>
+        <p class="desc">Problem: café ordering stalls at the counter. Approach: a Gemini-powered RAG chatbot for chat ordering, plus a staff dashboard for dispatch and live wait times.</p>
+        <div class="result">Live in production on Google Cloud Run · GitHub public</div>
+        <div class="limit"><b>LIMIT</b> built to hackathon scope — no formal eval harness yet.</div>
+        <div class="tags"><span class="tag">Gemini</span><span class="tag">FastAPI</span><span class="tag">Cloud SQL</span><span class="tag">React</span></div>
+        <div class="card-links">
+          <a href="https://github.com/Gaurav-shinde2207/CafeMind" target="_blank" rel="noopener" aria-label="CafeMind GitHub repository">GitHub</a>
+          <a href="https://cafemind-721274091547.asia-south1.run.app" target="_blank" rel="noopener" aria-label="CafeMind live demo on Google Cloud Run">Live demo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>FinSight RAG</h3><span class="dwg-no">DWG-02</span></div>
+        <span class="badge">Flagship</span>
+        <p class="desc">Problem: financial PDFs get summarized, not verified. Approach: production-style RAG with grounded answers and page-level citations, plus a deterministic heuristic layer that flags likely hallucinations.</p>
+        <div class="result">RAGAS faithfulness / precision / recall + custom hallucination-rate metric · regression-flagging benchmarks</div>
+        <div class="limit"><b>LIMIT</b> no public live demo yet — numbers live in the repo's benchmark suite.</div>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">ChromaDB</span><span class="tag">BGE</span><span class="tag">Groq</span><span class="tag">RAGAS</span></div>
+        <div class="card-links">
+          <a href="https://github.com/Gaurav-shinde2207/finsight-financial-rag-system" target="_blank" rel="noopener" aria-label="FinSight RAG GitHub repository">GitHub</a>
+          <a class="case-link" href="case-finsight.html">Case study →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>SQLMind</h3><span class="dwg-no">DWG-03</span></div>
+        <span class="badge secondary">Personal</span>
+        <p class="desc">Problem: NL→SQL agents fail silently. Approach: a self-correcting agent in LangGraph — bounded retries plus a correction-memory layer storing past fixes for retrieval.</p>
+        <div class="result">Leakage-controlled eval, 28 held-out questions: 60.7% baseline → 57.1% with retries → 57.1% with retries + correction memory. Memory gave no measurable gain — reported as-is. 150 offline tests.</div>
+        <div class="limit"><b>LIMIT</b> eval set is 28 questions — small; and the memory layer measurably added nothing.</div>
+        <div class="tags"><span class="tag">LangGraph</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">Groq</span></div>
+        <div class="card-links">
+          <a href="https://github.com/Gaurav-shinde2207/SQLmind" target="_blank" rel="noopener" aria-label="SQLMind GitHub repository">GitHub</a>
+          <a class="case-link" href="case-sqlmind.html">Case study →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>S-Core RAG</h3><span class="dwg-no">DWG-04</span></div>
+        <span class="badge">TCS · Client</span>
+        <p class="desc">Problem: Public sector bank branch staff escalate routine transaction issues to analysts. Approach: a client-facing RAG chatbot — prompt + screen number resolves the issue before any escalation is created.</p>
+        <div class="result">75% of score requests resolved without backend escalation · live in production</div>
+        <div class="limit"><b>LIMIT</b> code and screenshots are client-private — architecture described, artifacts can't be shown.</div>
+        <div class="tags"><span class="tag">Ollama · Llama 3.1 8B</span><span class="tag">LangChain</span><span class="tag">Oracle DB</span></div>
+        <div class="card-links">
+          <span style="font-family:var(--font-mono);font-size:.76rem;color:var(--fg-dim)">Client project — code not public</span>
+          <a class="case-link" href="case-score.html">Case study →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>SQL2NL</h3><span class="dwg-no">DWG-05</span></div>
+        <span class="badge secondary">Fine-tune</span>
+        <p class="desc">Problem: analytical SQL is unreadable to stakeholders. Approach: fine-tuned Llama 3.2 3B that translates CTEs, window functions and multi-table joins into plain, executive-level explanations.</p>
+        <div class="result">75% pass rate on held-out queries · 0.774 avg. semantic similarity · model on Hugging Face</div>
+        <div class="limit"><b>LIMIT</b> 1 in 4 held-out queries still fails — 75% is documented, not solved.</div>
+        <div class="tags"><span class="tag">QLoRA / Unsloth</span><span class="tag">GGUF</span><span class="tag">llama.cpp</span></div>
+        <div class="card-links">
+          <a href="https://github.com/Gaurav-shinde2207/SQL2NL" target="_blank" rel="noopener" aria-label="SQL2NL GitHub repository">GitHub</a>
+          <a href="https://huggingface.co/ShindeGaurav-2207/SQL2NL" target="_blank" rel="noopener" aria-label="SQL2NL model on Hugging Face">Hugging Face</a>
+          <a class="case-link" href="case-sql2nl.html">Case study →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="dim-rule reveal"><span class="seg l"></span><span class="label">Sheet 06 — Certifications</span><span class="seg r"></span></div>
+    <div class="proj-grid reveal">
+      <article class="card">
+        <div class="card-top"><h3>Generative AI with Large Language Models</h3><span class="dwg-no">May 2024</span></div>
+        <p class="desc">DeepLearning.AI · AWS · Credential ID: DD435U4Q2LQD</p>
+        <div class="card-links">
+          <a href="https://www.coursera.org/account/accomplishments/verify/DD435U4Q2LQD" target="_blank" rel="noopener">Verify credential →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top"><h3>Machine Learning Specialization</h3><span class="dwg-no">Apr 2024</span></div>
+        <p class="desc">DeepLearning.AI · Stanford · Credential ID: XBJGEJUYENTT</p>
+        <div class="card-links">
+          <a href="https://www.coursera.org/account/accomplishments/verify/XBJGEJUYENTT" target="_blank" rel="noopener">Verify credential →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top"><h3>Unsupervised Learning, Recommenders, Reinforcement Learning</h3><span class="dwg-no">Apr 2024</span></div>
+        <p class="desc">DeepLearning.AI · Stanford · Credential ID: 26SM7V5FN5YL</p>
+        <div class="card-links">
+          <a href="https://www.coursera.org/account/accomplishments/verify/26SM7V5FN5YL" target="_blank" rel="noopener">Verify credential →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top"><h3>Advanced Learning Algorithms</h3><span class="dwg-no">Apr 2024</span></div>
+        <p class="desc">DeepLearning.AI · Stanford · Credential ID: DSYEXWEB2N4</p>
+        <div class="card-links">
+          <a href="https://www.coursera.org/account/accomplishments/verify/DSYEXWEB2N4" target="_blank" rel="noopener">Verify credential →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top"><h3>Supervised Machine Learning: Regression &amp; Classification</h3><span class="dwg-no">Mar 2024</span></div>
+        <p class="desc">DeepLearning.AI · Stanford · Credential ID: T4RVKHSYQZRQ</p>
+        <div class="card-links">
+          <a href="https://www.coursera.org/account/accomplishments/verify/T4RVKHSYQZRQ" target="_blank" rel="noopener">Verify credential →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="sr-only">Contact</h2>
+    <div class="dim-rule reveal"><span class="seg l"></span><span class="label">Sheet 07 — Contact</span><span class="seg r"></span></div>
+    <p class="section-lead reveal word-reveal">Open to AI Engineer roles. LinkedIn or email is fastest.</p>
+    <div class="hire-cta reveal">
+      <span class="case-label">Available for hire</span>
+      <p style="margin:.25rem 0 0">Open to AI Engineer roles.<br>
+      Notice period: <a href="mailto:shindegaurav2201@gmail.com">[ask me]</a> ·
+      Calendly: <a href="https://calendly.com/shindegaurav2201" target="_blank" rel="noopener">calendly.com/shindegaurav2201</a></p>
+    </div>
+    <div class="titleblock reveal">
+      <div class="tb-row">
+        <div class="tb-cell"><a class="tb-link" href="./resume.pdf" download><span class="k">Résumé</span><span class="v">Download PDF</span></a></div>
+        <div class="tb-cell"><a class="tb-link" href="https://www.linkedin.com/in/gaurav-shinde-2182b51a1/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">gaurav-shinde-2182b51a1</span></a></div>
+        <div class="tb-cell"><a class="tb-link" href="mailto:shindegaurav2201@gmail.com"><span class="k">Email</span><span class="v">shindegaurav2201@gmail.com</span></a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>NOT TO SCALE · FOR REFERENCE ONLY · gaurav shinde, drafted by hand · rev 004 · 2026-11-16</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // exposure intro
+  var expose = document.getElementById('expose');
+  if(reduced){ expose.remove(); }
+  else { window.addEventListener('load', function(){ setTimeout(function(){ expose.classList.add('hide'); }, 250); }); }
+
+  // CAD status line typing
+  var line = "loading layer: pipeline... done.";
+  var el = document.getElementById('typed');
+  if(reduced){ el.textContent = line; }
+  else {
+    var i = 0;
+    (function type(){ if(i<=line.length){ el.textContent = line.slice(0,i); i++; setTimeout(type,36);} })();
+  }
+
+  // schematic draw-in
+  var schem = document.getElementById('schematicWrap');
+  var paths = schem.querySelectorAll('.draw');
+  if(reduced){ paths.forEach(function(p){ p.style.strokeDashoffset = 0; }); }
+  else {
+    paths.forEach(function(p){ p.style.transition = 'stroke-dashoffset 1.3s cubic-bezier(.2,.7,.2,1)'; });
+  }
+  if('IntersectionObserver' in window){
+    var ioS = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          if(!reduced){ paths.forEach(function(p){ p.style.strokeDashoffset = 0; }); }
+          ioS.unobserve(e.target);
+        }
+      });
+    }, {threshold:.3});
+    ioS.observe(schem);
+  } else { schem.classList.add('in'); paths.forEach(function(p){ p.style.strokeDashoffset = 0; }); }
+
+  // scroll reveal
+  var targets = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    targets.forEach(function(t){ io.observe(t); });
+  } else { targets.forEach(function(t){ t.classList.add('in'); }); }
+
+  // animated counters (wired to data-count attributes; shipped projects counts cards dynamically)
+  var counters = document.querySelectorAll('[data-count]');
+  function animateCount(node){
+    var target = parseInt(node.getAttribute('data-count'),10);
+    var suffix = node.getAttribute('data-suffix') || '';
+    if(reduced){ node.textContent = target + suffix; return; }
+    var startTime = null, dur = 900;
+    function step(ts){
+      if(!startTime) startTime = ts;
+      var p = Math.min((ts-startTime)/dur,1);
+      node.textContent = Math.floor(p*target) + suffix;
+      if(p<1) requestAnimationFrame(step); else node.textContent = target + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  // wire shipped-projects count to the actual number of project cards
+  var shipped = document.getElementById('stat-shipped');
+  if(shipped){
+    shipped.setAttribute('data-count', String(document.querySelectorAll('.proj-grid .card').length));
+  }
+  if('IntersectionObserver' in window){
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ animateCount(e.target); io2.unobserve(e.target);} });
+    }, {threshold:.5});
+    counters.forEach(function(c){ io2.observe(c); });
+    if(shipped){ io2.observe(shipped); }
+  } else { counters.forEach(animateCount); if(shipped){ animateCount(shipped); } }
+
+  // word-by-word scroll reveal
+  var wrEls = Array.prototype.slice.call(document.querySelectorAll('.word-reveal'));
+  function splitWords(node){
+    var kids = Array.prototype.slice.call(node.childNodes);
+    kids.forEach(function(k){
+      if(k.nodeType === 3){
+        var frag = document.createDocumentFragment();
+        k.textContent.split(/(\s+)/).forEach(function(part){
+          if(!part) return;
+          if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); }
+          else { var s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.appendChild(s); }
+        });
+        node.replaceChild(frag, k);
+      } else if(k.nodeType === 1){ splitWords(k); }
+    });
+  }
+  wrEls.forEach(splitWords);
+  function updateWr(){
+    var vh = window.innerHeight;
+    wrEls.forEach(function(el){
+      var spans = el.querySelectorAll('.w');
+      var r = el.getBoundingClientRect();
+      var start = vh * 0.88, end = vh * 0.5;
+      var p = Math.max(0, Math.min(1, (start - r.top) / (start - end)));
+      var n = Math.round(p * spans.length);
+      for(var i = 0; i < spans.length; i++){ spans[i].classList.toggle('on', i < n); }
+    });
+  }
+  if(reduced){
+    wrEls.forEach(function(el){ el.querySelectorAll('.w').forEach(function(s){ s.classList.add('on'); }); });
+  } else {
+    var wrTicking = false;
+    function wrOnScroll(){
+      if(!wrTicking){ wrTicking = true; requestAnimationFrame(function(){ updateWr(); wrTicking = false; }); }
+    }
+    window.addEventListener('scroll', wrOnScroll, {passive:true});
+    window.addEventListener('resize', wrOnScroll);
+    updateWr();
+  }
+
+  // hamburger menu toggle
+  var menuBtn = document.querySelector('.menu-toggle');
+  var pills = document.querySelector('nav.pills');
+  if(menuBtn && pills){
+    menuBtn.addEventListener('click', function(){
+      var open = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!open));
+      pills.classList.toggle('open');
+    });
+    // close menu when a link is clicked
+    pills.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        menuBtn.setAttribute('aria-expanded', 'false');
+        pills.classList.remove('open');
+      });
+    });
+  }
+})();
+</script>
+
+</body></html>
