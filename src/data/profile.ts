@@ -45,6 +45,33 @@ export const identity = {
   },
 } as const;
 
+export const writing = [
+  {
+    platform: 'X',
+    handle: '@shindegaurav22',
+    url: 'https://x.com/shindegaurav22',
+    blurb: "A sub-280-character hook on one AI skill a day — what it is and why it matters — linking straight to the full article.",
+  },
+  {
+    platform: 'Substack',
+    handle: '@gauravshashikantshinde',
+    url: 'https://substack.com/@gauravshashikantshinde',
+    blurb: 'The same skill, explained so a complete beginner gets it — everyday analogies, no jargon, no assumed background.',
+  },
+  {
+    platform: 'dev.to',
+    handle: '@gaurav_2207',
+    url: 'https://dev.to/gaurav_2207',
+    blurb: 'The engineer-facing version: architecture, trade-offs, and a 20-minute hands-on quickstart you can actually run.',
+  },
+  {
+    platform: 'Medium',
+    handle: '@shindegaurav2201',
+    url: 'https://medium.com/@shindegaurav2201',
+    blurb: "A plain-text editorial connecting the day's AI news and hiring trends to patterns you can use in production.",
+  },
+] as const;
+
 export const heroAnnotations = [
   { label: 'LOCATION', value: 'NAVI MUMBAI, INDIA' },
   { label: 'DOMAIN', value: 'ARTIFICIAL INTELLIGENCE' },
