@@ -41,7 +41,7 @@ const STEPS: Step[] = [
     label: 'FINE-TUNED MODEL',
     icon: FileCode2,
     title: 'Fine-tuned model',
-    body: 'Base weights plus the trained adapter merged into a model that reliably turns SQL into business language. The evaluation gate measured 6/8 held-out queries passed with 0.774 semantic similarity.',
+    body: 'Base weights plus the trained adapter merged into a model for translating SQL into business language. The evaluation gate measured 6/8 held-out queries passed with 0.774 semantic similarity.',
   },
   {
     id: 'gguf',

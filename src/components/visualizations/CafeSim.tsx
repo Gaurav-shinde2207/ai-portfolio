@@ -24,8 +24,8 @@ type StatusIdx = -1 | 0 | 1 | 2 | 3
 
 /**
  * Miniature interactive café demo: menu → conversation-style order builder →
- * server-side price validation → live status tracking. Mirrors the deployed
- * CafeMind flow; all orders here are simulated locally (₹ prices).
+ * simulated price check → simulated status tracking. Uses a fixed local menu
+ * and timers; it does not contact the CafeMind backend or create real orders.
  */
 export default function CafeSim() {
   const cafe = projects.find((p) => p.id === 'cafemind')
@@ -58,7 +58,7 @@ export default function CafeSim() {
     if (order.length === 0 || validated) return
     timers.current.forEach(clearTimeout)
     timers.current = []
-    // simulated server-side price validation (all items pass)
+    // Local demo check: the fixed menu prices always pass.
     setValidated('pass')
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const step = reduced ? 300 : 1700
@@ -76,11 +76,11 @@ export default function CafeSim() {
   }
 
   const conversationalLine = (() => {
-    if (statusIdx >= 0) return "Order locked. Tracking below — prices were verified server-side against the menu database before creation."
-    if (validated) return 'Confirmed. Your order is being created…'
+    if (statusIdx >= 0) return 'Simulation complete. The demo assumes the menu prices pass; no server was contacted and no order was created.'
+    if (validated) return 'Confirmed. Simulating order creation…'
     if (order.length > 0)
-      return 'Listening. Anything for you — confirm when ready. Prices always come from the database, never from the model.'
-    return 'Café open. Pick from the menu — I can only recommend from what is actually in stock, and I will wait for your confirmation.'
+      return 'Listening. Anything for you — confirm when ready. This demo uses fixed local prices.'
+    return 'Café open. Pick from this fixed demo menu; confirm when ready to simulate the order flow.'
   })()
 
   return (
@@ -94,14 +94,14 @@ export default function CafeSim() {
         )}
       </div>
       <p className="mb-5 text-sm text-muted leading-relaxed">
-        Build an order; the pipeline confirms with you, validates every price server-side and tracks
-        preparation status. This demo is a local simulation of the deployed workflow.
+        Build an order and watch a simulated confirmation, price check and status flow. This uses a
+        fixed in-browser menu and local timers; it does not contact the deployed app.
       </p>
 
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Menu */}
         <div>
-          <p className="tech-label mb-2">Menu — database-grounded</p>
+          <p className="tech-label mb-2">Fixed demo menu</p>
           <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {MENU.map((m) => (
               <li key={m.id}>
@@ -126,7 +126,7 @@ export default function CafeSim() {
 
           <p className="mt-3 flex items-start gap-1.5 font-mono text-[0.62rem] text-muted/70">
             <X className="mt-0.5 h-3 w-3 shrink-0 text-cyan" aria-hidden="true" />
-            Gemini recommends from database stock only — it never sets prices or creates orders.
+            Static menu for this simulation — no Gemini or database call is made.
           </p>
         </div>
 
@@ -175,12 +175,12 @@ export default function CafeSim() {
             </button>
           </div>
 
-          {/* server validation + tracking */}
+          {/* simulated price check + tracking */}
           {validated && (
             <div className="mt-3 border border-cyan/25 bg-cyan/5 p-3" data-testid="cafe-tracking">
               <p className="flex items-center gap-1.5 font-mono text-[0.68rem] text-cyan">
                 <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                server validation: prices × {order.length} lines match menu DB — order created
+                simulation: {order.length} menu lines pass the demo check — no order created
               </p>
               <ol className="mt-2.5 flex gap-1.5" aria-label="Order status">
                 {STATUS_STEPS.map((s, i) => (

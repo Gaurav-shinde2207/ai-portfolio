@@ -97,11 +97,10 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     border-radius: 0.25rem;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
   .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgb(245 166 35 / 0.25);
+    background: var(--color-ink);
   }
 
   .btn-secondary {
@@ -119,12 +118,11 @@
     text-transform: uppercase;
     border-radius: 0.25rem;
     background: var(--color-bg-2);
-    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.2s ease, color 0.2s ease;
   }
   .btn-secondary:hover {
     border-color: var(--color-amber);
     color: var(--color-amber);
-    transform: translateY(-2px);
   }
 
   .link-cyan {
@@ -164,7 +162,6 @@
 .af-dot.lit {
   border-color: var(--color-amber);
   background: rgb(245 166 35 / 0.14);
-  box-shadow: 0 0 10px rgb(245 166 35 / 0.45);
 }
 .af-dot.lit > span {
   background: var(--color-amber);
@@ -196,7 +193,7 @@
   top: 8px;
   bottom: -12px;
   width: 1px;
-  background: linear-gradient(to bottom, rgb(245 166 35 / 0.6), rgb(239 162 35 / 0.05));
+  background: var(--color-amber);
 }
 
 /* --- Ambient lab effects --- */
@@ -214,19 +211,34 @@
   );
 }
 
-.grid-fade {
-  background-image:
-    linear-gradient(rgb(146 153 159 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(146 153 159 / 0.06) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, #000 30%, transparent 75%);
-}
 
-.glow-amber {
-  box-shadow: 0 0 24px 2px rgb(245 166 35 / 0.18);
-}
-.glow-cyan {
-  box-shadow: 0 0 18px 1px rgb(57 198 200 / 0.3);
+/* CYRIX scene, fallback poster, and guide panel */
+.cyrix-experience { position: absolute; inset: 0; }
+.cyrix-scene { position: absolute; inset: 0; min-height: 300px; cursor: pointer; }
+.cyrix-canvas { display: block; width: 100%; height: 100%; }
+.cyrix-canvas.is-hidden { display: none; }
+.cyrix-poster { position: absolute; inset: 4% 3%; width: 94%; height: 92%; }
+.cyrix-scene-fallback { width: 100%; height: 100%; }
+.cyrix-credit { position: absolute; right: 0.5rem; bottom: 0.35rem; color: var(--color-muted); font: 0.6rem var(--font-mono); letter-spacing: 0.12em; }
+.cyrix-float { position: fixed; z-index: 70; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 0.55rem; min-height: 48px; padding: 0.65rem 0.85rem; border: 1px solid #39c6ff; background: #11151c; color: #e8edf2; font: 600 0.75rem var(--font-mono); cursor: pointer; }
+.cyrix-float svg { color: #39c6ff; }
+.cyrix-float:hover { background: #1b2530; }
+.cyrix-panel-backdrop { position: fixed; z-index: 90; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; padding: 1.25rem; background: rgb(3 5 8 / 0.22); }
+.cyrix-panel { width: min(100%, 360px); border: 1px solid #39424e; background: #11151c; color: #e8edf2; padding: 1.25rem; }
+.cyrix-panel-header { display: flex; align-items: flex-start; justify-content: space-between; }
+.cyrix-panel-header h2 { margin-top: 0.2rem; font: 700 1.4rem var(--font-display); letter-spacing: 0.08em; }
+.cyrix-kicker, .cyrix-note { color: #aab5c1; font: 0.62rem var(--font-mono); letter-spacing: 0.1em; }
+.cyrix-close { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #39424e; background: transparent; color: inherit; cursor: pointer; }
+.cyrix-message { min-height: 3.5rem; margin: 1.25rem 0; color: #e8edf2; font-size: 0.9rem; line-height: 1.6; }
+.cyrix-nav { display: grid; }
+.cyrix-nav a { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 0; border-top: 1px solid #303944; color: #39c6ff; text-decoration: none; }
+.cyrix-nav a:hover { color: #e8edf2; }
+.cyrix-note { margin-top: 1rem; letter-spacing: normal; }
+
+@media (max-width: 767px) {
+  .cyrix-credit { bottom: 0; }
+  .cyrix-panel-backdrop { padding: 0.75rem; }
+  .cyrix-panel { margin-bottom: 4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -234,3 +246,4 @@
     display: none;
   }
 }
+

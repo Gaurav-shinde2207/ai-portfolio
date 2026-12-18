@@ -126,6 +126,12 @@ Connect the GitHub repository to Vercel to enable automatic preview deployments 
 - Canvas animation pauses when it is outside the viewport or the page is hidden.
 - Recheck mobile and desktop layouts after changing animation or responsive styles.
 
+## CYRIX 3D mascot
+
+The Hero contains a lazy-loaded Three.js scene and a keyboard-accessible guide panel. The scene uses one renderer, caps device pixel ratio, pauses outside the viewport and while the tab is hidden, and respects reduced motion. If WebGL is unavailable, a static inline character poster and the guide controls remain available. The panel uses predefined dialogue and section links; it does not call an external AI service.
+
+No rigged character asset is included yet. Until `public/models/cyrix/cyrix.glb` is added, the app displays a clearly identified procedural Three.js stand-in for layout and interaction testing. See `public/models/cyrix/README.md` for the model scale, orientation, animation clip names, and replacement steps. Do not describe the stand-in as the finished character. When a rigged GLB is supplied, the loader uses matching clips through `AnimationMixer` with crossfades.
+
 ## Contributing
 
 This is a personal portfolio. For corrections or technical suggestions, open an issue or submit a pull request with a clear description.
@@ -133,3 +139,4 @@ This is a personal portfolio. For corrections or technical suggestions, open an 
 ## License
 
 No license file was present when this README was prepared. Unless the repository owner adds a license, treat the source as all rights reserved; do not assume it is open source.
+
