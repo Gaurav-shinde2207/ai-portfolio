@@ -279,6 +279,7 @@ export default function MascotExperience() {
   const [panelOpen, setPanelOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLElement>(null)
+  const panelWasOpen = useRef(false)
   const projectInteractions = useRef(0)
 
   useEffect(() => {
@@ -319,7 +320,14 @@ export default function MascotExperience() {
   }, [panelOpen])
 
   useEffect(() => {
-    if (!panelOpen) return
+    if (!panelOpen) {
+      if (panelWasOpen.current) {
+        panelWasOpen.current = false
+        requestAnimationFrame(() => triggerRef.current?.focus())
+      }
+      return
+    }
+    panelWasOpen.current = true
     panelRef.current?.querySelector<HTMLButtonElement>('button')?.focus()
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
